@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="it">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caffè Hardy - Preventivo Ecosistema Digitale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #2D1B0F;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(167, 128, 74, 0.03) 31%, rgba(167, 128, 74, 0.03) 32%, transparent 33%),
+                linear-gradient(-45deg, transparent 30%, rgba(167, 128, 74, 0.02) 31%, rgba(167, 128, 74, 0.02) 32%, transparent 33%),
+                linear-gradient(135deg, transparent 48%, rgba(167, 128, 74, 0.04) 49%, rgba(167, 128, 74, 0.04) 51%, transparent 52%),
+                radial-gradient(ellipse at 20% 30%, rgba(167, 128, 74, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(167, 128, 74, 0.06) 0%, transparent 50%),
+                #2D1B0F;
+            background-size: 200px 200px, 150px 150px, 300px 300px, 100% 100%, 100% 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(45, 27, 15, 0.95) 0%, rgba(167, 128, 74, 0.2) 50%, rgba(45, 27, 15, 0.95) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #A7804A;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .hero-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 4.8vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 0%, #A7804A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .hero p {
+            font-size: 1.12rem;
+            color: #fff;
+            margin: 0 auto 50px auto;
+            max-width: 600px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 3px solid rgba(167, 128, 74, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            margin-top: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #A7804A 0%, #FFC800 100%);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(167, 128, 74, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #A7804A;
+            border: 2px solid #A7804A;
+        }
+
+        .btn-secondary:hover {
+            background: #A7804A;
+            color: #000;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #A7804A;
+        }
+
+        .section p {
+            font-size: 0.88rem;
+            color: #ccc;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        /* Promise Section */
+        .promise {
+            background: linear-gradient(135deg, rgba(167, 128, 74, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
+            border-top: 1px solid rgba(167, 128, 74, 0.2);
+            border-bottom: 1px solid rgba(167, 128, 74, 0.2);
+            position: relative;
+        }
+
+        .promise-content {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .promise-image {
+            width: 250px;
+            height: 300px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 3px solid rgba(167, 128, 74, 0.3);
+            box-shadow: 0 15px 30px rgba(167, 128, 74, 0.2);
+        }
+
+        .promise-text {
+            text-align: center;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            justify-items: center;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(167, 128, 74, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%);
+            border: 1px solid rgba(167, 128, 74, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(167, 128, 74, 0.2);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #A7804A 0%, #FFC800 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+
+        .service-title {
+            font-size: 1.04rem;
+            font-weight: 600;
+            color: #A7804A;
+        }
+
+        .service-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #FFC800;
+            margin-left: auto;
+        }
+
+        .service-benefits {
+            list-style: none;
+            text-align: left;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .service-benefits li {
+            padding: 8px 0;
+            color: #ccc;
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.88rem;
+        }
+
+        .service-benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #A7804A;
+            font-weight: bold;
+        }
+
+        /* Tooltip Styles */
+        .info-tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 8px;
+            cursor: help;
+        }
+
+        .info-icon {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #A7804A 0%, #FFC800 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        .info-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(167, 128, 74, 0.4);
+        }
+
+        .tooltip-content {
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(167, 128, 74, 0.1) 100%);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.68rem;
+            line-height: 1.4;
+            white-space: nowrap;
+            max-width: 280px;
+            white-space: normal;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid rgba(167, 128, 74, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .tooltip-content::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: rgba(0, 0, 0, 0.95);
+        }
+
+        .info-tooltip:hover .tooltip-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        .service-title-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Results Table */
+        .results-table {
+            background: rgba(167, 128, 74, 0.05);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 50px;
+            border: 1px solid rgba(167, 128, 74, 0.2);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            justify-items: center;
+        }
+
+        .kpi-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(167, 128, 74, 0.2);
+            max-width: 280px;
+            width: 100%;
+        }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #FFC800;
+            display: block;
+        }
+
+        .kpi-label {
+            color: #ccc;
+            font-size: 0.72rem;
+            margin-top: 5px;
+        }
+
+        /* Package Section */
+        .package-card {
+            background: linear-gradient(135deg, rgba(167, 128, 74, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%);
+            border: 2px solid #A7804A;
+            border-radius: 12px;
+            padding: 40px;
+            margin-top: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .package-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #A7804A 0%, #FFC800 100%);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.72rem;
+        }
+
+        .package-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #A7804A;
+            margin-bottom: 10px;
+        }
+
+        .package-price {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #FFC800;
+            margin-bottom: 20px;
+        }
+
+        .package-description {
+            color: #ccc;
+            margin-bottom: 30px;
+            font-size: 0.88rem;
+        }
+
+        .package-checkbox {
+            margin: 20px 0;
+        }
+
+        .package-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            accent-color: #A7804A;
+        }
+
+        .package-checkbox label {
+            font-size: 0.88rem;
+            color: #A7804A;
+            cursor: pointer;
+        }
+
+        /* Notes Section */
+        .notes {
+            background: rgba(167, 128, 74, 0.05);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 50px;
+            border: 1px solid rgba(167, 128, 74, 0.2);
+        }
+
+        .notes h3 {
+            color: #A7804A;
+            margin-bottom: 15px;
+        }
+
+        .notes-text {
+            color: #ccc;
+            font-size: 0.6rem;
+            line-height: 1.4;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-image {
+                width: 90%;
+                max-width: 400px;
+                height: 200px;
+            }
+
+            .logo {
+                top: 20px;
+                left: 20px;
+            }
+
+            .logo-svg {
+                width: 30px;
+                height: 30px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .promise-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .promise-image {
+                justify-self: center;
+            }
+
+            .promise-text {
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                width: 200px;
+                height: 250px;
+            }
+
+            .promise-image {
+                width: 200px;
+                height: 250px;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Hero Section -->
+  <section class="hero">
+   <video class="hero-video" autoplay muted loop playsinline><source src="https://videos.openai.com/az/vg-assets/task_01k8kcanq1faasznq3vxx22ddn%2Ftask_01k8kcanq1faasznq3vxx22ddn_genid_26b39a8d-cbe4-4d1a-a5cc-61d39504b2b3_25_10_27_17_47_786502%2Fvideos%2F00000_841549776%2Fsource.mp4?se=2025-11-13T16%3A16%3A37Z&amp;sp=r&amp;sv=2024-08-04&amp;sr=b&amp;skoid=cfbc986b-d2bc-4088-8b71-4f962129715b&amp;sktid=a48cca56-e6da-484e-a814-9c849652bcb3&amp;skt=2025-11-07T01%3A09%3A13Z&amp;ske=2025-11-14T01%3A14%3A13Z&amp;sks=b&amp;skv=2024-08-04&amp;sig=uUZjSVq5xfhPlhbiX1%2Bi1mis7kHvvd48GtrH42vVxJw%3D&amp;ac=oaivgprodscus2" type="video/mp4">
+   </video>
+   <div class="container">
+    <div class="hero-content">
+     <div class="hero-text">
+      <h1>Il nuovo ecosistema digitale di Caffè Hardy</h1>
+      <p>Dal 1954, espressione autentica della torrefazione milanese. Ogni chicco racconta una storia di passione, tradizione e innovazione che oggi si evolve nel digitale.</p>
+      <div class="cta-buttons"><a href="#services" class="btn btn-primary">Scopri i servizi</a> <a href="#packages" class="btn btn-secondary">Vai ai pacchetti</a>
+      </div>
+     </div><img src="https://videos.openai.com/az/vg-assets/task_01k8kbqmwwfvxtnpka20a2n1b1%2F1761586576_img_1.webp?se=2025-11-02T17%3A36%3A32Z&amp;sp=r&amp;sv=2024-08-04&amp;sr=b&amp;skoid=8ebb0df1-a278-4e2e-9c20-f2d373479b3a&amp;sktid=a48cca56-e6da-484e-a814-9c849652bcb3&amp;skt=2025-10-27T17%3A14%3A14Z&amp;ske=2025-11-03T17%3A19%3A14Z&amp;sks=b&amp;skv=2024-08-04&amp;sig=gStqVLWYM6o7VfdzTGD4tY1nkJhJJ4chC4v17z4/gTU%3D&amp;ac=oaivgprodscus2" alt="Caffè Hardy - Tradizione e Innovazione" class="hero-image" onerror="this.src=''; this.alt='Immagine non disponibile'; this.style.display='none';">
+    </div>
+   </div>
+  </section><!-- Promise Section -->
+  <section class="section promise">
+   <div class="container">
+    <div class="promise-content"><img src="https://videos.openai.com/az/vg-assets/task_01k8kavkwqed88yqxqdqex655c%2F1761585632_img_1.webp?se=2025-11-02T17%3A20%3A33Z&amp;sp=r&amp;sv=2024-08-04&amp;sr=b&amp;skoid=8ebb0df1-a278-4e2e-9c20-f2d373479b3a&amp;sktid=a48cca56-e6da-484e-a814-9c849652bcb3&amp;skt=2025-10-27T10%3A44%3A28Z&amp;ske=2025-11-03T10%3A49%3A28Z&amp;sks=b&amp;skv=2024-08-04&amp;sig=dROlxKLI3t9ivy8FN20jgOoCMe/CSqxDfZN5cqjo22A%3D&amp;ac=oaivgprodscus2" alt="Caffè Hardy - Heritage 1954" class="promise-image" onerror="this.src=''; this.alt='Immagine non disponibile'; this.style.display='none';">
+     <div class="promise-text">
+      <h2>La nostra promessa</h2>
+      <p>Dal 1954, Caffè Hardy rappresenta l'eccellenza della torrefazione milanese. Oggi, portiamo questa tradizione nel digitale con un ecosistema completo che valorizza la vostra eredità e amplifica la vostra presenza online. Ogni elemento è progettato per riflettere l'autenticità e la qualità che contraddistinguono il vostro marchio da quasi settant'anni.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Services Section -->
+  <section id="services" class="section">
+   <div class="container">
+    <h2>Il nuovo ecosistema Hardy</h2>
+    <p>Una soluzione digitale completa per portare l'eccellenza di Caffè Hardy nel mondo online</p>
+    <div class="services-grid">
+     <div class="service-card">
+      <div class="service-header">
+       <div class="service-icon">
+        🌐
+       </div>
+       <div class="service-title-wrapper">
+        <div class="service-title">
+         Website Design &amp; Architecture
+        </div>
+       </div>
+      </div>
+      <ul class="service-benefits">
+       <li>Realizzazione sito web su Squarespace, layout premium e 100% responsive 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Piattaforma professionale per siti web con hosting incluso e gestione semplificata. Il sito si adatta automaticamente a tutti i dispositivi: desktop, tablet e smartphone
+         </div>
+        </div></li>
+       <li>Architettura: 10 pagine + E-commerce Landing</li>
+       <li>Home emozionale e animata con sezione "Storia" e banner promozionale</li>
+       <li>Pagina Academy con banner e iscrizione mailing list</li>
+       <li>Rielaborazione immagini prodotto premium (max 30 + banner istituzionali)</li>
+       <li>Gestione e ottimizzazione dei testi (copy fornito dal cliente)</li>
+       <li>Sito dinamico con micro-transizioni e motion leggero per un'esperienza fluida 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Piccole animazioni fluide che migliorano l'esperienza utente durante la navigazione
+         </div>
+        </div></li>
+       <li>Storytelling visivo per valorizzare la mission e i servizi Hardy</li>
+       <li>Integrazione video overlay e pulsanti CTA 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Call-to-Action: pulsanti che invitano l'utente a compiere un'azione specifica
+         </div>
+        </div></li>
+       <li>Favicon, menu sticky e sezioni animate 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Favicon: piccola icona che appare nella scheda del browser accanto al nome del sito. Menu sticky: menu di navigazione che rimane sempre visibile durante lo scroll della pagina
+         </div>
+        </div></li>
+       <li>Immagini generate con AI coerenti con il brand</li>
+       <li>Blog con tag e categorie SEO ottimizzate 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Ottimizzazione per i motori di ricerca per migliorare la visibilità su Google
+         </div>
+        </div></li>
+      </ul>
+     </div>
+     <div class="service-card">
+      <div class="service-header">
+       <div class="service-icon">
+        🛒
+       </div>
+       <div class="service-title-wrapper">
+        <div class="service-title">
+         E-commerce B2C
+        </div>
+       </div>
+      </div>
+      <ul class="service-benefits">
+       <li>Creazione e-commerce completo (max 50 prodotti)</li>
+       <li>Caricamento prodotti e formazione di 1 ora sulla gestione autonoma</li>
+       <li>Carrello ottimizzato e checkout rapido 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Processo di acquisto semplificato per ridurre gli abbandoni e aumentare le conversioni
+         </div>
+        </div></li>
+       <li>Attivazione pagamenti: Visa, Mastercard, AMEX, Apple Pay, Google Pay, Klarna, Stripe, ecc.</li>
+       <li>Supporto tecnico per Klarna e Stripe, con calcolo fee payments 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Klarna: sistema di pagamento dilazionato "compra ora, paga dopo". Stripe: piattaforma sicura per l'elaborazione dei pagamenti online
+         </div>
+        </div></li>
+       <li>Spedizioni integrate con Squarespace e calcolo automatico costi</li>
+       <li>Creazione e ottimizzazione inventario e logistica</li>
+      </ul>
+     </div>
+     <div class="service-card">
+      <div class="service-header">
+       <div class="service-icon">
+        📊
+       </div>
+       <div class="service-title-wrapper">
+        <div class="service-title">
+         CRM &amp; Marketing
+        </div>
+       </div>
+      </div>
+      <ul class="service-benefits">
+       <li>Creazione codici sconto personalizzati (+1h formazione)</li>
+       <li>Attivazione e configurazione CRM integrato (add-on Squarespace, €28 + IVA/mese a carico cliente) 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Customer Relationship Management: sistema per gestire clienti e lead
+         </div>
+        </div></li>
+       <li>Automazioni marketing e recupero carrello abbandonato 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Email automatiche inviate ai clienti che hanno lasciato prodotti nel carrello senza completare l'acquisto
+         </div>
+        </div></li>
+      </ul>
+     </div>
+     <div class="service-card">
+      <div class="service-header">
+       <div class="service-icon">
+        🎯
+       </div>
+       <div class="service-title-wrapper">
+        <div class="service-title">
+         SEO – SEM – ADS
+        </div>
+       </div>
+      </div>
+      <ul class="service-benefits">
+       <li>Ottimizzazione SEO per ogni pagina (tag title, meta, alt, URL, keyword) 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          Search Engine Optimization: tecniche per migliorare il posizionamento su Google
+         </div>
+        </div></li>
+       <li>Strategia SEM e performance tracking con Google Analytics e Search Console 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          SEM: Search Engine Marketing, pubblicità a pagamento sui motori di ricerca. Google Analytics: strumento gratuito per analizzare il traffico e il comportamento degli utenti sul sito. Search Console: strumento Google per monitorare le prestazioni del sito nei risultati di ricerca
+         </div>
+        </div></li>
+       <li>Integrazione modulo contatti con Google Workspace</li>
+       <li>HTTPS, banda illimitata e compressione immagini automatica 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          HTTPS: protocollo di sicurezza che cripta i dati trasmessi tra il sito e l'utente
+         </div>
+        </div></li>
+       <li>Cookie banner, GDPR e requisiti di accessibilità conformi 
+        <div class="info-tooltip">
+         <div class="info-icon">
+          i
+         </div>
+         <div class="tooltip-content">
+          GDPR: Regolamento Europeo per la Protezione dei Dati Personali
+         </div>
+        </div></li>
+       <li>Pulsanti WhatsApp Business e LinkedIn Direct</li>
+       <li>Configurazione Google Ads e strumenti di analisi</li>
+      </ul>
+     </div>
+     <div class="service-card">
+      <div class="service-header">
+       <div class="service-icon">
+        🎓
+       </div>
+       <div class="service-title-wrapper">
+        <div class="service-title">
+         Training &amp; Support
+        </div>
+       </div>
+      </div>
+      <ul class="service-benefits">
+       <li>Formazione base per gestione autonoma di sito, e-commerce e blog</li>
+       <li>Call di allineamento prima della pubblicazione per approvazione finale</li>
+       <li>Fino a 3 modifiche light incluse (no nuove pagine o cambi grafici sostanziali)</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </section><!-- Results Section -->
+  <section class="section">
+   <div class="container">
+    <h2>Proiezione dei Risultati (6 mesi)</h2>
+    <p>Obiettivi misurabili e realistici basati su benchmark di settore</p>
+    <div class="results-table">
+     <div class="kpi-grid">
+      <div class="kpi-item"><span class="kpi-value">+180%</span>
+       <div class="kpi-label">
+        Traffico organico
+       </div>
+      </div>
+      <div class="kpi-item"><span class="kpi-value">1,2-1,8%</span>
+       <div class="kpi-label">
+        Conversion rate
+       </div>
+      </div>
+      <div class="kpi-item"><span class="kpi-value">+12-15%</span>
+       <div class="kpi-label">
+        Carrelli recuperati
+       </div>
+      </div>
+      <div class="kpi-item"><span class="kpi-value">300-500</span>
+       <div class="kpi-label">
+        Iscritti CRM
+       </div>
+      </div>
+      <div class="kpi-item"><span class="kpi-value">Top 5</span>
+       <div class="kpi-label">
+        Google "caffè Milano"
+       </div>
+      </div>
+      <div class="kpi-item"><span class="kpi-value">+40-60%</span>
+       <div class="kpi-label">
+        Vendite online
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Packages Section -->
+  <section id="packages" class="section">
+   <div class="container">
+    <h2>Pacchetti</h2>
+    <div class="package-card">
+     <div class="package-badge">
+      Preventivo all inclusive
+     </div>
+     <div class="package-title">
+      Milano 1954
+     </div>
+     <div class="package-price" id="packagePrice">
+      €4.850,00
+     </div>
+     <div class="package-description">
+      Totale di tutto il progetto<br>
+       € 4.850 + IVA
+     </div>
+     <div class="package-checkbox"><input type="checkbox" id="milanoPkg" checked> <label for="milanoPkg">Seleziona Pacchetto Milano 1954</label>
+     </div>
+    </div>
+    <div class="notes">
+     <h3>Note economiche e operative</h3>
+     <p class="notes-text">25% di acconto alla firma del contratto a titolo di conferma d'ordine e avvio lavori; Il saldo restante sarà concordato tra le parti in base alle fasi di sviluppo e consegna del progetto; I costi di piattaforma Squarespace, Google Ads, GDPR &amp; Privacy e altre eventuali aggiunte restano a carico del cliente; Eventuali modifiche o richieste extra rispetto al preventivo iniziale saranno oggetto di nuova quotazione; Il sito e tutti i contenuti realizzati saranno di proprietà del cliente al saldo completo del progetto.</p>
+    </div>
+   </div>
+  </section>
+  <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate service cards with delay
+                    if (entry.target.classList.contains('services-grid')) {
+                        const cards = entry.target.querySelectorAll('.service-card');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.classList.add('visible');
+                            }, index * 200);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections and service grid
+        document.querySelectorAll('.section, .services-grid').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Package calculation
+        const finalPrice = 4850; // Final price
+
+        function calculateTotal() {
+            const checkbox = document.getElementById('milanoPkg');
+            const packagePrice = document.getElementById('packagePrice');
+            
+            if (checkbox.checked) {
+                const formattedPrice = `€${finalPrice.toLocaleString('it-IT')},00`;
+                packagePrice.textContent = formattedPrice;
+            } else {
+                packagePrice.textContent = '€0,00';
+            }
+        }
+
+        // Package checkbox event
+        document.getElementById('milanoPkg').addEventListener('change', calculateTotal);
+
+        // Smooth scrolling for CTA buttons
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize calculation
+        calculateTotal();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99c85986870f4c43',t:'MTc2MjgwNzA2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
